@@ -4,121 +4,160 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Jirka — programátor. Projekty, reference a kontakt.">
-  <meta name="theme-color" content="#f6f5f0">
+  <meta name="theme-color" content="#090f1a">
   <title>Jiří Mach - vizitka</title>
   <style>
     :root {
-      color-scheme: light;
-      --paper: #f6f5f0;
-      --ink: #1d211e;
-      --muted: #4f5953;
-      --line: #c9cfc5;
-      --dark: #17281f;
-      --leaf: #dbfa9a;
-      --green: #24573d;
+      color-scheme: dark;
+      --background: #090f1a;
+      --panel: #111b2b;
+      --line: #2a3a50;
+      --text: #f0f5ff;
+      --muted: #afbdd3;
+      --accent: #87efd3;
+      --accent-ink: #09251f;
       --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
       font-family: "Segoe UI", system-ui, sans-serif;
     }
 
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); }
-    a { color: inherit; text-underline-offset: .25em; }
-    a:focus-visible { outline: 3px solid #477c5f; outline-offset: 5px; }
-    .wrap { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+    body {
+      margin: 0;
+      background: radial-gradient(ellipse at 88% 9%, #182c48 0, transparent 36rem), var(--background);
+      color: var(--text);
+    }
+    a { color: inherit; text-underline-offset: .26em; }
+    a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
+    .wrap { width: min(1160px, calc(100% - 72px)); margin-inline: auto; }
     .skip { position: absolute; top: .75rem; left: .75rem; transform: translateY(-200%); }
-    .skip:focus { z-index: 1; transform: translateY(0); }
-    .skip, .button { background: var(--dark); color: var(--leaf); padding: .8rem 1.1rem; }
+    .skip:focus { z-index: 2; transform: translateY(0); }
+    .skip, .button { background: var(--accent); color: var(--accent-ink); padding: .8rem 1.15rem; }
     .bar, .nav, .actions, .footer { display: flex; align-items: center; flex-wrap: wrap; }
-    .bar { min-height: 82px; justify-content: space-between; gap: .75rem 1.5rem; border-bottom: 1px solid var(--line); }
+    .bar { min-height: 84px; justify-content: space-between; gap: .75rem 1.5rem; border-bottom: 1px solid var(--line); }
     .brand { display: flex; align-items: center; gap: .7rem; font-weight: 750; text-decoration: none; }
-    .mark { font: 700 1rem var(--mono); color: var(--leaf); background: var(--dark); padding: .52rem; border-radius: .35rem; }
-    .nav { gap: .75rem 1.6rem; font-size: .92rem; }
-    .nav a { text-decoration: none; }
-    .nav a:hover, .footer a:hover { text-decoration: underline; }
+    .mark {
+      font: 700 1rem var(--mono);
+      color: var(--accent);
+      background: #14283a;
+      border: 1px solid #33536a;
+      padding: .49rem .58rem;
+      border-radius: .55rem;
+    }
+    .nav { gap: .75rem 1.65rem; font-size: .94rem; }
+    .nav a { color: var(--muted); text-decoration: none; }
+    .nav a:hover, .footer a:hover { color: var(--text); text-decoration: underline; }
 
     .hero {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, .8fr);
+      grid-template-columns: minmax(0, .86fr) minmax(0, 1fr);
       align-items: center;
-      gap: clamp(2rem, 6vw, 6rem);
-      padding-block: clamp(3.2rem, 8vw, 6.7rem);
+      gap: clamp(2.4rem, 6vw, 6rem);
+      padding-block: clamp(3.2rem, 7vw, 6.2rem);
     }
-    .eyebrow { color: var(--green); margin: 0 0 1rem; font: 700 .88rem/1.35 var(--mono); }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      color: var(--accent);
+      margin: 0 0 1.15rem;
+      font: 700 .88rem/1.35 var(--mono);
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 1.45rem; height: 1px; background: currentColor; }
     h1, h2, h3, p { margin-top: 0; }
-    h1, h2, h3 { line-height: 1.04; letter-spacing: -.05em; }
-    h1 { margin-bottom: 1.2rem; font-size: clamp(3.8rem, 9.5vw, 8.3rem); overflow-wrap: anywhere; }
-    .intro { max-width: 32ch; color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.3rem); line-height: 1.55; margin-bottom: 1.65rem; }
-    .actions { gap: .85rem 1.2rem; }
-    .button { display: inline-flex; gap: .75rem; align-items: center; border-radius: .35rem; font-weight: 700; text-decoration: none; }
-    .button:hover { background: #294735; }
+    h1, h2, h3 { line-height: 1.04; letter-spacing: -.055em; }
+    h1 {
+      max-width: 7ch;
+      margin-bottom: 1.35rem;
+      font-size: clamp(3.5rem, 8.5vw, 7.6rem);
+      line-height: .96;
+      overflow-wrap: anywhere;
+      text-wrap: balance;
+    }
+    .intro { max-width: 34ch; color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.25rem); line-height: 1.6; margin-bottom: 1.65rem; }
+    .actions { gap: .9rem 1.25rem; }
+    .actions > a:not(.button) { color: var(--muted); }
+    .actions > a:not(.button):hover { color: var(--text); }
+    .button {
+      display: inline-flex;
+      gap: .75rem;
+      align-items: center;
+      min-height: 48px;
+      border-radius: .55rem;
+      font-weight: 750;
+      text-decoration: none;
+    }
+    .button:hover { background: #b2ffe8; }
 
     .art {
       position: relative;
       display: grid;
       place-items: center;
       isolation: isolate;
+      aspect-ratio: 1.23;
       width: 100%;
-      aspect-ratio: 1.34;
       min-height: 210px;
       overflow: hidden;
-      border-radius: .65rem;
-      background-color: var(--dark);
-      background-image: linear-gradient(#d3f0b021 1px, transparent 1px), linear-gradient(90deg, #d3f0b021 1px, transparent 1px);
-      background-position: center;
-      background-size: 30px 30px;
-      color: var(--leaf);
+      border: 1px solid #36506b;
+      border-radius: 1.15rem;
+      background:
+        radial-gradient(ellipse at 63% 46%, #224863, transparent 69%),
+        linear-gradient(140deg, #182940, #0d1728 77%);
+      box-shadow: 0 1.8rem 4rem #03071066, inset 0 1px #bde5ff23;
     }
     .art::before, .art::after {
       content: "";
       position: absolute;
-      width: 65%;
-      aspect-ratio: 1;
-      border: 1px solid #d5f1ae55;
-      border-radius: 50%;
       pointer-events: none;
     }
-    .art::after { width: 48%; }
-    .symbol {
-      z-index: 1;
-      display: flex;
-      gap: .18em;
-      align-items: center;
-      font: 600 clamp(3rem, 8vw, 7rem)/1 var(--mono);
-      background: var(--dark);
-      padding: .05em .16em .18em;
+    .art::before {
+      inset: 0;
+      background-image: linear-gradient(#9fc1ed19 1px, transparent 1px), linear-gradient(90deg, #9fc1ed19 1px, transparent 1px);
+      background-position: center;
+      background-size: 32px 32px;
+      mask-image: radial-gradient(ellipse, #000 36%, transparent 92%);
     }
-    .symbol i {
-      display: inline-block;
-      width: .075em;
-      height: .75em;
-      transform: skew(-20deg);
-      margin-inline: .04em;
-      background: currentColor;
+    .art::after {
+      inset: 14px;
+      border: 1px solid #a2cff628;
+      border-radius: .7rem;
     }
+    .art canvas { z-index: 1; display: block; width: 100%; max-height: 100%; object-fit: contain; }
 
-    .work { border-top: 1px solid var(--line); padding-block: clamp(2.5rem, 6vw, 4.5rem); }
-    h2 { font-size: clamp(2.35rem, 6vw, 4.6rem); margin-bottom: 1.25rem; }
+    .work { border-top: 1px solid var(--line); padding-block: clamp(2.4rem, 5vw, 4rem); }
+    h2 { font-size: clamp(2.3rem, 5.3vw, 4.2rem); margin-bottom: 1.25rem; }
     .projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 1rem; }
-    .project { padding: clamp(1.15rem, 3vw, 1.75rem); border: 1px solid var(--line); border-radius: .5rem; }
+    .project {
+      padding: clamp(1.15rem, 3vw, 1.75rem);
+      border: 1px solid var(--line);
+      border-radius: .8rem;
+      background: var(--panel);
+    }
     .project h3 { font-size: 1.45rem; margin-bottom: .6rem; }
     .project p { color: var(--muted); line-height: 1.55; margin-bottom: 1rem; }
     .project p:last-child { margin-bottom: 0; }
-    .project a { color: var(--green); font-weight: 700; }
-    .contact { background: var(--leaf); border-radius: .65rem; padding: clamp(1.5rem, 5vw, 3.25rem); }
-    .contact h2 { font-size: clamp(2rem, 5vw, 3.4rem); margin-bottom: .9rem; }
-    .contact p { line-height: 1.55; margin-bottom: 1.3rem; }
+    .project a { color: var(--accent); font-weight: 700; }
+    .contact {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem 2rem;
+      background: linear-gradient(115deg, #142d3c, #162337 70%);
+      border: 1px solid #345567;
+      border-radius: .9rem;
+      padding: clamp(1.5rem, 5vw, 2.85rem);
+    }
+    .contact h2 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); margin: 0; }
     .footer { min-height: 86px; justify-content: space-between; gap: .65rem 1.5rem; color: var(--muted); font-size: .9rem; }
 
-    @media (max-width: 720px) {
+    @media (max-width: 760px) {
       .wrap { width: calc(100% - 36px); }
       .bar { padding-block: 1rem; }
       .hero { grid-template-columns: minmax(0, 1fr); }
-      .art { aspect-ratio: 1.8; max-height: 300px; }
-    }
-
-    @media (max-width: 360px) {
-      .nav { width: 100%; }
-      h1 { font-size: 3.25rem; }
+      h1 { max-width: none; }
+      .art { aspect-ratio: 1.65; }
     }
   </style>
 </head>
@@ -144,7 +183,7 @@
         </div>
       </div>
       <div class="art" aria-hidden="true">
-        <span class="symbol"><span>&lt;</span><i></i><span>&gt;</span></span>
+        <canvas width="1440" height="720"></canvas>
       </div>
     </section>
 
@@ -167,5 +206,79 @@
     <span>Jirka · Programátor</span>
     <a href="#nahoru">Zpět nahoru <span aria-hidden="true">↑</span></a>
   </footer>
+  <script>
+    const canvas = document.querySelector('.art canvas');
+    const context = canvas.getContext('2d');
+
+    if (context) {
+      // Project a layered network onto the canvas. Each layer has the same six connections.
+      const layers = [
+        [[118, 241], [144, 186], [205, 174], [231, 227], [200, 277], [145, 282]],
+        [[195, 220], [232, 150], [310, 134], [352, 201], [319, 273], [237, 291]],
+        [[272, 198], [320, 113], [415, 92], [470, 174], [429, 263], [333, 285]],
+        [[350, 179], [409, 77], [517, 53], [583, 150], [539, 256], [429, 282]],
+      ];
+
+      context.scale(2, 2);
+      context.lineWidth = 1;
+      context.beginPath();
+      context.strokeStyle = '#b7e5ff45';
+      const guides = [[93, 124], [147, 161], [260, 65], [377, 51], [540, 312], [590, 276], [635, 211]];
+      const anchors = [layers[0][1], layers[1][1], layers[1][2], layers[2][2], layers[3][4], layers[3][4], layers[3][3]];
+      guides.forEach(([x, y], index) => {
+        context.moveTo(x, y);
+        context.lineTo(...anchors[index]);
+      });
+      context.stroke();
+
+      const trace = context.createLinearGradient(98, 250, 580, 95);
+      trace.addColorStop(0, '#6293e8');
+      trace.addColorStop(.58, '#81e9e9');
+      trace.addColorStop(1, '#aaffd9');
+      context.beginPath();
+      layers.forEach((layer, depth) => {
+        const [first, ...rest] = layer;
+        context.moveTo(...first);
+        rest.forEach(point => context.lineTo(...point));
+        context.closePath();
+
+        const next = layers[depth + 1];
+        if (!next) return;
+        layer.forEach((point, index) => {
+          context.moveTo(...point);
+          context.lineTo(...next[index]);
+          context.moveTo(...point);
+          context.lineTo(...next[(index + 1) % next.length]);
+        });
+      });
+      context.strokeStyle = trace;
+      context.globalAlpha = .68;
+      context.stroke();
+      context.globalAlpha = 1;
+
+      for (const [x, y] of guides) {
+        context.fillStyle = '#a4bee0';
+        context.fillRect(x - 1, y - 1, 2, 2);
+      }
+
+      layers.forEach((layer, depth) => {
+        layer.forEach(([x, y], index) => {
+          const highlighted = depth === 3 && index % 2 === 0;
+          const radius = highlighted ? 4.4 : 2.9;
+          if (highlighted) {
+            const glow = context.createRadialGradient(x, y, 0, x, y, 21);
+            glow.addColorStop(0, '#99ffdd6b');
+            glow.addColorStop(1, '#99ffdd00');
+            context.fillStyle = glow;
+            context.fillRect(x - 21, y - 21, 42, 42);
+          }
+          context.beginPath();
+          context.arc(x, y, radius, 0, Math.PI * 2);
+          context.fillStyle = depth > 1 ? '#c1ffe9' : '#9ebbf7';
+          context.fill();
+        });
+      });
+    }
+  </script>
 </body>
 </html>
