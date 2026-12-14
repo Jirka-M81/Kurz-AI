@@ -30,7 +30,7 @@
     a:focus-visible { outline: 3px solid var(--accent); outline-offset: 5px; }
     .wrap { width: min(1160px, calc(100% - 72px)); margin-inline: auto; }
     .skip { position: absolute; top: .75rem; left: .75rem; transform: translateY(-200%); }
-    .skip:focus { z-index: 2; transform: translateY(0); }
+    .skip:focus { z-index: 4; transform: translateY(0); }
     .skip, .button { background: var(--accent); color: var(--accent-ink); padding: .8rem 1.15rem; }
     .bar, .nav, .actions, .footer { display: flex; align-items: center; flex-wrap: wrap; }
     .bar { min-height: 84px; justify-content: space-between; gap: .75rem 1.5rem; border-bottom: 1px solid var(--line); }
@@ -152,9 +152,39 @@
     .contact h2 { font-size: clamp(1.9rem, 4.4vw, 3.2rem); margin: 0; }
     .footer { min-height: 86px; justify-content: space-between; gap: .65rem 1.5rem; color: var(--muted); font-size: .9rem; }
 
+    [id] { scroll-margin-top: 1.25rem; }
+    .section-lead { max-width: 62ch; margin-bottom: 0; color: var(--muted); line-height: 1.65; }
+    .about .section-lead { font-size: clamp(1.05rem, 2.2vw, 1.25rem); }
+    .project h3 { letter-spacing: -.025em; }
+    .project a { display: inline-block; }
+    .project a:hover { color: var(--text); }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .45rem;
+      margin: .9rem 0 0;
+      padding: 0;
+      list-style: none;
+    }
+    .tags li {
+      padding: .3rem .6rem;
+      border: 1px solid #33536a;
+      border-radius: .35rem;
+      background: #14283a;
+      color: var(--accent);
+      font: .82rem/1.35 var(--mono);
+    }
+    .reference-status { padding: .25rem 0 .25rem 1rem; border-inline-start: 2px solid #33536a; }
+
+    @media (min-width: 761px) {
+      .bar { position: sticky; z-index: 3; top: 0; background: #090f1af5; }
+      [id] { scroll-margin-top: 104px; }
+    }
+
     @media (max-width: 760px) {
       .wrap { width: calc(100% - 36px); }
       .bar { padding-block: 1rem; }
+      .nav { gap: .55rem 1rem; }
       .hero { grid-template-columns: minmax(0, 1fr); }
       h1 { max-width: none; }
       .art { aspect-ratio: 1.65; }
@@ -166,6 +196,9 @@
   <header class="bar wrap">
     <a class="brand" href="#nahoru"><span class="mark" aria-hidden="true">&lt;/&gt;</span> Jirka</a>
     <nav class="nav" aria-label="Hlavní navigace">
+      <a href="#o-mne">O mně</a>
+      <a href="#dovednosti">Dovednosti</a>
+      <a href="#projekty">Projekty</a>
       <a href="#reference">Reference</a>
       <a href="#kontakt">Kontakt</a>
     </nav>
@@ -178,8 +211,8 @@
         <h1 id="jmeno">Jiří Mach<span aria-hidden="true"></span></h1>
         <p class="intro">Tady najdete moje portfolio a odkaz na GitHub.</p>
         <div class="actions">
-          <a class="button" href="#reference">Prohlédnout reference <span aria-hidden="true">↓</span></a>
-          <a href="https://github.com/Jirka-M81">GitHub <span aria-hidden="true">↗</span></a>
+          <a class="button" href="#projekty">Prohlédnout projekty <span aria-hidden="true">↓</span></a>
+          <a href="#kontakt">Kontakt <span aria-hidden="true">↓</span></a>
         </div>
       </div>
       <div class="art" aria-hidden="true">
@@ -187,13 +220,46 @@
       </div>
     </section>
 
-    <section class="work" id="reference" aria-labelledby="reference-nadpis">
-      <h2 id="reference-nadpis">Reference</h2>
+    <section class="work about" id="o-mne" aria-labelledby="o-mne-nadpis">
+      <h2 id="o-mne-nadpis">O mně</h2>
+      <p class="section-lead">Jsem Jiří Mach, programátor se zaměřením na umělou inteligenci.</p>
+    </section>
+
+    <section class="work" id="dovednosti" aria-labelledby="dovednosti-nadpis">
+      <h2 id="dovednosti-nadpis">Dovednosti</h2>
       <div class="projects">
         <div class="project">
-          <p>Ukázky práce v této sekci zatím nejsou zveřejněné.</p>
+          <h3>Zaměření</h3>
+          <ul class="tags">
+            <li>Umělá inteligence</li>
+            <li>Programování</li>
+          </ul>
+        </div>
+        <div class="project">
+          <h3>Technologie použité na této vizitce</h3>
+          <ul class="tags">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JavaScript</li>
+          </ul>
         </div>
       </div>
+    </section>
+
+    <section class="work" id="projekty" aria-labelledby="projekty-nadpis">
+      <h2 id="projekty-nadpis">Projekty</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>Osobní webová vizitka</h3>
+          <p>Responzivní portfolio s vlastní grafikou sítě uzlů, publikované přes GitHub Pages.</p>
+          <a href="https://github.com/Jirka-M81/Kurz-AI">Zdrojový kód vizitky <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+    </section>
+
+    <section class="work" id="reference" aria-labelledby="reference-nadpis">
+      <h2 id="reference-nadpis">Reference</h2>
+      <p class="section-lead reference-status">Ukázky práce v této sekci zatím nejsou zveřejněné.</p>
     </section>
 
     <section class="contact" id="kontakt" aria-labelledby="kontakt-nadpis">
