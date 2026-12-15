@@ -118,6 +118,7 @@
       border-radius: .8rem;
       background: var(--panel);
     }
+    #projekty .project:empty { min-height: 9.625rem; }
     .project h3 { font-size: 1.45rem; margin-bottom: .6rem; }
     .project p { color: var(--muted); line-height: 1.55; margin-bottom: 1rem; }
     .project p:last-child { margin-bottom: 0; }
@@ -230,11 +231,7 @@
     <section class="work" id="projekty" aria-labelledby="projekty-nadpis">
       <h2 id="projekty-nadpis">Projekty</h2>
       <div class="projects">
-        <article class="project">
-          <h3>Osobní webová vizitka</h3>
-          <p>Responzivní portfolio s ilustrací AI čipu, publikované přes GitHub Pages.</p>
-          <a href="https://github.com/Jirka-M81/Kurz-AI">Zdrojový kód vizitky <span aria-hidden="true">↗</span></a>
-        </article>
+        <div class="project" aria-hidden="true"></div>
       </div>
     </section>
 
