@@ -91,39 +91,13 @@
     .button:hover { background: #b2ffe8; }
 
     .art {
-      position: relative;
-      display: grid;
-      place-items: center;
-      isolation: isolate;
-      aspect-ratio: 1.23;
+      display: block;
       width: 100%;
-      min-height: 210px;
-      overflow: hidden;
+      height: auto;
       border: 1px solid #36506b;
       border-radius: 1.15rem;
-      background:
-        radial-gradient(ellipse at 63% 46%, #224863, transparent 69%),
-        linear-gradient(140deg, #182940, #0d1728 77%);
-      box-shadow: 0 1.8rem 4rem #03071066, inset 0 1px #bde5ff23;
+      box-shadow: 0 1.8rem 4rem #03071066;
     }
-    .art::before, .art::after {
-      content: "";
-      position: absolute;
-      pointer-events: none;
-    }
-    .art::before {
-      inset: 0;
-      background-image: linear-gradient(#9fc1ed19 1px, transparent 1px), linear-gradient(90deg, #9fc1ed19 1px, transparent 1px);
-      background-position: center;
-      background-size: 32px 32px;
-      mask-image: radial-gradient(ellipse, #000 36%, transparent 92%);
-    }
-    .art::after {
-      inset: 14px;
-      border: 1px solid #a2cff628;
-      border-radius: .7rem;
-    }
-    .art canvas { z-index: 1; display: block; width: 100%; max-height: 100%; object-fit: contain; }
 
     .work { border-top: 1px solid var(--line); padding-block: clamp(2.4rem, 5vw, 4rem); }
     h2 { font-size: clamp(2.3rem, 5.3vw, 4.2rem); margin-bottom: 1.25rem; }
@@ -187,7 +161,6 @@
       .nav { gap: .55rem 1rem; }
       .hero { grid-template-columns: minmax(0, 1fr); }
       h1 { max-width: none; }
-      .art { aspect-ratio: 1.65; }
     }
   </style>
 </head>
@@ -215,9 +188,7 @@
           <a href="#kontakt">Kontakt <span aria-hidden="true">↓</span></a>
         </div>
       </div>
-      <div class="art" aria-hidden="true">
-        <canvas width="1440" height="720"></canvas>
-      </div>
+      <img class="art" src="ai-chip.png" width="1448" height="1086" alt="Čip se svítícím symbolem mozku a propojenými obvody">
     </section>
 
     <section class="work about" id="o-mne" aria-labelledby="o-mne-nadpis">
@@ -232,7 +203,7 @@
           <h3>Zaměření</h3>
           <ul class="tags">
             <li>Umělá inteligence</li>
-            <li>Programování</li>
+            <li>Web design</li>
           </ul>
         </div>
         <div class="project">
@@ -251,7 +222,7 @@
       <div class="projects">
         <article class="project">
           <h3>Osobní webová vizitka</h3>
-          <p>Responzivní portfolio s vlastní grafikou sítě uzlů, publikované přes GitHub Pages.</p>
+          <p>Responzivní portfolio s ilustrací AI čipu, publikované přes GitHub Pages.</p>
           <a href="https://github.com/Jirka-M81/Kurz-AI">Zdrojový kód vizitky <span aria-hidden="true">↗</span></a>
         </article>
       </div>
@@ -272,79 +243,5 @@
     <span>Jiří · Budoucí AI specialista</span>
     <a href="#nahoru">Zpět nahoru <span aria-hidden="true">↑</span></a>
   </footer>
-  <script>
-    const canvas = document.querySelector('.art canvas');
-    const context = canvas.getContext('2d');
-
-    if (context) {
-      // Project a layered network onto the canvas. Each layer has the same six connections.
-      const layers = [
-        [[118, 241], [144, 186], [205, 174], [231, 227], [200, 277], [145, 282]],
-        [[195, 220], [232, 150], [310, 134], [352, 201], [319, 273], [237, 291]],
-        [[272, 198], [320, 113], [415, 92], [470, 174], [429, 263], [333, 285]],
-        [[350, 179], [409, 77], [517, 53], [583, 150], [539, 256], [429, 282]],
-      ];
-
-      context.scale(2, 2);
-      context.lineWidth = 1;
-      context.beginPath();
-      context.strokeStyle = '#b7e5ff45';
-      const guides = [[93, 124], [147, 161], [260, 65], [377, 51], [540, 312], [590, 276], [635, 211]];
-      const anchors = [layers[0][1], layers[1][1], layers[1][2], layers[2][2], layers[3][4], layers[3][4], layers[3][3]];
-      guides.forEach(([x, y], index) => {
-        context.moveTo(x, y);
-        context.lineTo(...anchors[index]);
-      });
-      context.stroke();
-
-      const trace = context.createLinearGradient(98, 250, 580, 95);
-      trace.addColorStop(0, '#6293e8');
-      trace.addColorStop(.58, '#81e9e9');
-      trace.addColorStop(1, '#aaffd9');
-      context.beginPath();
-      layers.forEach((layer, depth) => {
-        const [first, ...rest] = layer;
-        context.moveTo(...first);
-        rest.forEach(point => context.lineTo(...point));
-        context.closePath();
-
-        const next = layers[depth + 1];
-        if (!next) return;
-        layer.forEach((point, index) => {
-          context.moveTo(...point);
-          context.lineTo(...next[index]);
-          context.moveTo(...point);
-          context.lineTo(...next[(index + 1) % next.length]);
-        });
-      });
-      context.strokeStyle = trace;
-      context.globalAlpha = .68;
-      context.stroke();
-      context.globalAlpha = 1;
-
-      for (const [x, y] of guides) {
-        context.fillStyle = '#a4bee0';
-        context.fillRect(x - 1, y - 1, 2, 2);
-      }
-
-      layers.forEach((layer, depth) => {
-        layer.forEach(([x, y], index) => {
-          const highlighted = depth === 3 && index % 2 === 0;
-          const radius = highlighted ? 4.4 : 2.9;
-          if (highlighted) {
-            const glow = context.createRadialGradient(x, y, 0, x, y, 21);
-            glow.addColorStop(0, '#99ffdd6b');
-            glow.addColorStop(1, '#99ffdd00');
-            context.fillStyle = glow;
-            context.fillRect(x - 21, y - 21, 42, 42);
-          }
-          context.beginPath();
-          context.arc(x, y, radius, 0, Math.PI * 2);
-          context.fillStyle = depth > 1 ? '#c1ffe9' : '#9ebbf7';
-          context.fill();
-        });
-      });
-    }
-  </script>
 </body>
 </html>
