@@ -94,9 +94,11 @@
       display: block;
       width: 100%;
       height: auto;
-      border: 1px solid #36506b;
-      border-radius: 1.15rem;
-      box-shadow: 0 1.8rem 4rem #03071066;
+      --fade: transparent, #0003 5%, #000c 13%, #000 19% 81%, #000c 87%, #0003 95%, transparent;
+      -webkit-mask-image: linear-gradient(to right, var(--fade)), linear-gradient(to bottom, var(--fade));
+      -webkit-mask-composite: source-in;
+      mask-image: linear-gradient(to right, var(--fade)), linear-gradient(to bottom, var(--fade));
+      mask-composite: intersect;
     }
 
     .work { border-top: 1px solid var(--line); padding-block: clamp(2.4rem, 5vw, 4rem); }
